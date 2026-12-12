@@ -1,0 +1,12 @@
+---
+import { asset, type Capture } from '../data/projects';
+interface Props { capture: Capture; eager?: boolean }
+const { capture, eager = false } = Astro.props;
+---
+<figure class="capture">
+  <button class="capture-button" type="button" data-image={asset(capture.image)} data-alt={capture.alt} data-caption={`${capture.title}. ${capture.caption}`} aria-label={`Enlarge image: ${capture.title}`}>
+    <img src={asset(capture.image)} alt={capture.alt} width="1280" height="720" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    <span class="enlarge" aria-hidden="true">View full image <span>＋</span></span>
+  </button>
+  <figcaption><strong>{capture.title}</strong><p>{capture.caption}</p></figcaption>
+</figure>

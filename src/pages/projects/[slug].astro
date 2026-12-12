@@ -1,0 +1,37 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Capture from '../../components/Capture.astro';
+import { studies, projectUrl } from '../../data/projects';
+import { gameJams } from '../../data/gameJams';
+import GameJamDetail from '../../components/GameJamDetail.astro';
+export function getStaticPaths() { return [
+  ...studies.map(study => ({ params: { slug: study.slug }, props: { study, game: null } })),
+  ...gameJams.map(game => ({ params: { slug: game.slug }, props: { study: null, game } })),
+]; }
+const { study, game } = Astro.props;
+const next = studies[(studies.findIndex(s => s.slug === study?.slug) + 1) % studies.length];
+---
+{game ? <GameJamDetail game={game} /> : study && <Layout title={study.shortTitle} description={study.summary} image={study.image}>
+  <div class="wrap detail-heading">
+    <a class="back-link" href={`${import.meta.env.BASE_URL}#work`}>All graphics studies</a>
+    <p class="eyebrow">{study.category} / Individual coursework</p>
+    <h1>{study.title}</h1><p class="detail-subtitle">{study.subtitle}</p>
+    <ul class="tags"><li>Java</li><li>Processing</li>{study.tags.map(tag => <li>{tag}</li>)}</ul>
+  </div>
+  <div class="wrap detail-hero"><Capture capture={study.captures[0]} eager /></div>
+  <section class="wrap project-overview" aria-labelledby="overview-title">
+    <div><p class="eyebrow">The challenge</p><h2 id="overview-title">{study.shortTitle === 'Ray Tracing' ? 'Follow the light.' : study.shortTitle === 'Implicit Surfaces' ? 'Think in fields.' : 'Start with connectivity.'}</h2></div>
+    <p>{study.problem}</p>
+  </section>
+  <section class="wrap contributions" aria-labelledby="contributions-title">
+    <div class="section-heading"><div><p class="eyebrow">Implementation</p><h2 id="contributions-title">My contribution</h2></div><span class="small-note">Within the supplied course framework</span></div>
+    <div class="contribution-grid">{study.contributions.map(item => <article><span class="contribution-icon" aria-hidden="true">＋</span><h3>{item.title}</h3><p>{item.body}</p></article>)}</div>
+  </section>
+  <section class="wrap results" aria-labelledby="results-title">
+    <div class="section-heading"><div><p class="eyebrow">Results</p><h2 id="results-title">A closer look.</h2></div><span class="small-note">Select any image to inspect the original capture.</span></div>
+    <div class="capture-grid">{study.captures.slice(1).map(capture => <Capture capture={capture} />)}</div>
+  </section>
+  <section class="wrap takeaway" aria-labelledby="takeaway-title"><p class="eyebrow" id="takeaway-title">What connects it all</p><p>{study.takeaway}</p></section>
+  <aside class="wrap credit"><h2>Scope & attribution</h2><p>{study.credit}</p><p>Images are original project captures, including their debug overlays. Coursework source code and assignment documents are not distributed.</p></aside>
+  <nav class="wrap next-project" aria-label="More projects"><div><p class="eyebrow">Explore another study</p><a href={projectUrl(next.slug)}>{next.shortTitle} <span aria-hidden="true">＋</span></a></div><a class="text-link" href={`${import.meta.env.BASE_URL}#work`}>All selected work</a></nav>
+</Layout>}

@@ -1,0 +1,15 @@
+{
+  "name": "cg-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/astro.mjs dev --host 127.0.0.1",
+    "build": "node scripts/astro.mjs build",
+    "preview": "node scripts/astro.mjs preview --host 127.0.0.1",
+    "check": "node scripts/astro.mjs check"
+  },
+  "dependencies": { "astro": "^5.16.0" },
+  "devDependencies": { "@astrojs/check": "^0.9.6", "typescript": "^5.9.3" },
+  "overrides": { "unifont": "0.7.4" }
+}

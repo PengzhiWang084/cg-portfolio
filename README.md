@@ -1,0 +1,69 @@
+# Graphics & Game Jam portfolio
+
+An English, local-first Astro portfolio covering graphics coursework and two Game Jam projects. The homepage includes both collections; `/ta/` contains the CG collection and `/design/` contains Game Jam projects. Shared detail routes live under `/projects/`.
+
+## Run locally
+
+Requires Node.js 22.18+ and npm. The optional Astro font-discovery dependency is pinned to `unifont` 0.7.4 to retain compatibility with the installed Node version; the site itself uses system fonts.
+
+```sh
+npm install
+npm run dev
+```
+
+```sh
+npm run check
+npm run build
+npm run preview
+```
+
+## Content and integration
+
+- `src/data/projects.ts`: shared project descriptions, contributions, image captions and attribution.
+- `src/components/Overview.astro`: CG overview, reusable in a larger TA portfolio.
+- `src/pages/projects/[slug].astro`: shared detail template.
+- `src/styles/global.css`: responsive styling.
+- `public/images/`: selected graphics captures and Game Jam team artwork/screenshots.
+- `public/videos/`: web-encoded Game Jam gameplay recordings.
+
+The CG section and the first two Game Jam projects are implemented. The Developer collection, HCI and other project sections remain future work. No placeholder contact links or unfinished project cards are published.
+
+## Game Jam section
+
+- `/design/`: Game Jam overview, ordered explicitly in `src/data/gameJams.ts`.
+- `/projects/loop-of-seasons/`: Loop of Seasons: Magic Seed.
+- `/projects/cram-cheat/`: Cram & Cheat.
+- Each detail page includes the game premise, confirmed personal contributions, team images, keyboard controls, credits and an external **Play on itch.io** link that opens a new tab.
+- Detail-page hero media are click-to-play videos with cover posters, native playback controls and `preload="none"`. Loop of Seasons uses `../视频/loopedit.mp4` (5:44.5); Cram & Cheat uses `../视频/cc.mp4` (11:23.4). Web copies retain those filenames and use H.264/AAC MP4 with fast-start metadata. Loop remains 1080p/30fps (x264 CRF 25, 46.9 MB). Cram & Cheat is 720p/30fps (NVENC VBR, 900 kb/s video target and 96 kb/s audio, 87.4 MB); its complete 11:23.4 duration is retained. Source recordings are kept unchanged. The previous 388.3 MB web encode is backed up outside this repository at `../tmp/portfolio-media-review/cc-web-1080p-original.mp4`.
+- Cram & Cheat's gallery also includes the supplied `../视频/cc1.png` and `cc2.png`, with image enlargement support.
+- Both public pages list HTML5 browser versions. The portfolio links to those hosted releases; it does not embed or re-host game builds. Mobile visitors can read the portfolio; playing requires a keyboard and is best on desktop.
+- The third Game Jam is intentionally excluded at the user's request for this iteration.
+- Team artwork and the original gameplay images in `public/images/game-jams/` come from the corresponding public game pages; the two additional Cram & Cheat screenshots were supplied locally. These are team materials, not personal art claims. Sources: [Loop of Seasons](https://mortyjia.itch.io/loop-of-seasons-magic-seed), [Cram & Cheat](https://fubar0084.itch.io/cram-cheat).
+- Contributions are based on the confirmed records in `../resume-materials/`. Jam entries and later public releases are distinguished; unconfirmed implementation details and rankings are omitted.
+
+Validation for this iteration: Astro check reports zero errors, warnings or hints; root and `/portfolio/` subpath builds each generate eight pages. Static validation checks internal links, anchors, image paths, alt text and external-link attributes. Desktop/mobile visual inspection and actual browser-game startup remain unverified: the in-app browser could not reach the local server and native Chrome control was denied by the environment. No gameplay-completion claim is made.
+
+Set `BASE_PATH=/repository-name/` when building for a GitHub Pages repository subpath. The default is `/`. Asset and project links use Astro's base URL. Build output is in `dist/`.
+
+For direct local-file review, run `node scripts/export-review.mjs` after a default-root build. Open `review-html/design/index.html`; the export rewrites navigation, image, video and poster links to relative paths. Keep the whole `review-html/` directory together.
+
+## Publication boundary
+
+The supplied course policy allows portfolio screen captures and videos and requires assignment source code to remain private during and after the semester. This website includes graphics screenshots, Game Jam media and original descriptive portfolio text. It contains no coursework Java source, assignment PDFs, tests, scene files or project archives. Keep those files out of this repository and its deployment output.
+
+The CG section describes assigned algorithm implementations, with the course framework and provided assets credited. No independent benchmark, test-pass claim, original Marching Cubes implementation or original bunny-model authorship is asserted. Mesh images are individual outputs rather than controlled comparisons. Optional original-object extra credit is excluded.
+
+## Follow-up media improvements
+
+- Re-capture with the viewer's debug text disabled, while retaining original screenshots privately.
+- Record a short implicit morph / deformation video.
+- Capture original, noisy and smoothed versions with identical cameras for a controlled mesh comparison.
+- If reporting BVH speed-up, measure matched settings and document hardware, resolution and repeated runs first.
+
+These improvements are not represented as existing results.
+
+## Hosting
+
+The site is prepared locally and has not been published. A GitHub Pages workflow is included but does not run on push; manually dispatch it only after configuring the intended repository's Pages source as GitHub Actions. It computes the repository base path automatically, including root user/organization Pages repositories. A public portfolio repository must contain only website code and permitted media, never assignment source.
+
+The design uses system fonts; no remote font, tracking or analytics requests are required.

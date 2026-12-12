@@ -1,0 +1,64 @@
+---
+import '../styles/global.css';
+import { asset } from '../data/projects';
+interface Props { title: string; description: string; image?: string; home?: boolean; section?: 'graphics' | 'games' }
+const { title, description, image = 'ray-mirrors.png', home = false, section = 'graphics' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111614" />
+    <title>{title} — Pengzhi Wang</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={`${title} — Pengzhi Wang`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={asset(image)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a href={base} class="brand" aria-label="Pengzhi Wang portfolio home"><span class="brand-mark" aria-hidden="true">pw<span>+</span></span><span>PENGZHI<br />WANG</span></a>
+      <nav aria-label="Main navigation">
+        <a href={`${base}ta/`} aria-current={section === 'graphics' && home ? 'page' : undefined}>Graphics</a>
+        <a href={`${base}design/`} aria-current={section === 'games' && Astro.url.pathname.replace(/\/$/, '').endsWith('/design') ? 'page' : undefined}>Game jams</a>
+      </nav>
+      <span class="header-note">{section === 'games' ? 'Game & level design' : 'Rendering & geometry'}</span>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer wrap">
+      <div><a class="footer-title" href={base}>Pengzhi Wang</a><p>Graphics, game mechanics & level design.</p></div>
+      <p class="footer-policy">{section === 'games' ? 'Team projects · Personal contributions credited' : 'Coursework portfolio · Screenshots only'}<br />{section === 'games' ? 'Play the public releases on itch.io.' : 'Assignment source code remains private.'}</p>
+    </footer>
+    <dialog id="image-viewer" aria-label="Full-size project screenshot" aria-describedby="viewer-caption">
+      <div class="viewer-top"><span>Project image</span><button type="button" class="viewer-close" aria-label="Close full-size image">Close <span aria-hidden="true">×</span></button></div>
+      <img id="viewer-image" alt="" />
+      <p id="viewer-caption"></p>
+    </dialog>
+    <script>
+      const viewer = document.querySelector<HTMLDialogElement>('#image-viewer');
+      const image = document.querySelector<HTMLImageElement>('#viewer-image');
+      const caption = document.querySelector<HTMLElement>('#viewer-caption');
+      let lastTrigger: HTMLButtonElement | null = null;
+      document.querySelectorAll<HTMLButtonElement>('[data-image]').forEach(button => {
+        button.addEventListener('click', () => {
+          if (!viewer || !image || !caption) return;
+          lastTrigger = button;
+          image.src = button.dataset.image || '';
+          image.alt = button.dataset.alt || '';
+          caption.textContent = button.dataset.caption || '';
+          viewer.showModal();
+          document.body.classList.add('viewer-open');
+        });
+      });
+      document.querySelector('.viewer-close')?.addEventListener('click', () => viewer?.close());
+      viewer?.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+      viewer?.addEventListener('close', () => { document.body.classList.remove('viewer-open'); lastTrigger?.focus(); });
+    </script>
+  </body>
+</html>

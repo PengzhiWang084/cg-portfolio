@@ -1,0 +1,51 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Capture from './Capture.astro';
+import type { GameJam } from '../data/gameJams';
+import { gameJams } from '../data/gameJams';
+import { asset, projectUrl } from '../data/projects';
+interface Props { game: GameJam }
+const { game } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const videoUrl = `${base}videos/${game.video}`;
+const next = gameJams[(gameJams.findIndex(item => item.slug === game.slug) + 1) % gameJams.length];
+---
+<Layout title={game.title} description={game.summary} image={game.cover} section="games">
+  <div class="wrap detail-heading">
+    <a class="back-link" href={`${base}design/#game-jams`}>All game jam projects</a>
+    <p class="eyebrow">{game.event} / {game.team}</p>
+    <h1>{game.title}</h1><p class="detail-subtitle">{game.summary}</p>
+    <p class="jam-role">{game.role}</p>
+    <ul class="tags">{game.tags.map(tag => <li>{tag}</li>)}</ul>
+    <a class="button primary" href={game.url} target="_blank" rel="noopener noreferrer">Play on itch.io <span class="sr-only">(opens in a new tab)</span><span aria-hidden="true">↗</span></a>
+    <p class="small-note jam-play-note">Browser play on itch.io · Keyboard required · Best on desktop</p>
+  </div>
+  <figure class="wrap jam-detail-cover jam-video-figure">
+    <div class="jam-video-player">
+      <video controls playsinline preload="none" poster={asset(game.cover)} aria-label={`${game.title} gameplay video`} aria-describedby="game-video-caption">
+        <source src={videoUrl} type="video/mp4" />
+        Your browser cannot play this video. <a href={videoUrl}>Open the gameplay video.</a>
+      </video>
+      <button class="jam-video-start" type="button" aria-label={`Play ${game.title} gameplay video`} hidden><span class="jam-video-play-icon" aria-hidden="true">▶</span><span>Watch gameplay</span></button>
+    </div>
+    <figcaption id="game-video-caption">Gameplay recording · Select play to watch. <a class="text-link" href={videoUrl}>Open video</a></figcaption>
+  </figure>
+  <section class="wrap project-overview" aria-labelledby="gameplay-title"><div><p class="eyebrow">The game</p><h2 id="gameplay-title">How it plays.</h2></div><p>{game.goal}</p></section>
+  <section class="wrap contributions" aria-labelledby="contributions-title"><div class="section-heading"><div><p class="eyebrow">My role</p><h2 id="contributions-title">Design & contribution.</h2></div><span class="small-note">{game.role}</span></div><div class="contribution-grid">{game.contributions.map(item => <article><h3>{item.title}</h3><p>{item.body}</p></article>)}</div></section>
+  <section class="wrap results" aria-labelledby="preview-title"><div class="section-heading"><div><p class="eyebrow">Gameplay preview</p><h2 id="preview-title">A look inside.</h2></div><span class="small-note">Select an image to enlarge.</span></div><div class:list={['capture-grid', { 'jam-single-capture': game.captures.length === 1 }]}>{game.captures.map(capture => <Capture capture={capture} />)}</div></section>
+  <section class="wrap jam-play" aria-labelledby="play-title"><div><p class="eyebrow">Try the game</p><h2 id="play-title">Ready to play?</h2><p>The itch.io page hosts the browser version and available downloads. Open it in a new tab and select “Run game.”</p><a class="button primary" href={game.url} target="_blank" rel="noopener noreferrer">Play on itch.io <span class="sr-only">(opens in a new tab)</span><span aria-hidden="true">↗</span></a></div><div><h3>Keyboard controls</h3><dl class="jam-controls">{game.controls.map(control => <div><dt><kbd>{control.key}</kbd></dt><dd>{control.action}</dd></div>)}</dl><p class="small-note">Use a desktop browser; touch controls are not listed for these games.</p></div></section>
+  <aside class="wrap credit"><h2>Team & release</h2><p>{game.credits}</p><p><a class="text-link" href={game.url} target="_blank" rel="noopener noreferrer">Original game page & full credits <span class="sr-only">(opens in a new tab)</span><span aria-hidden="true">↗</span></a></p></aside>
+  <nav class="wrap next-project" aria-label="More games"><div><p class="eyebrow">Explore another game</p><a href={projectUrl(next.slug)}>{next.title} <span aria-hidden="true">＋</span></a></div><a class="text-link" href={`${base}design/`}>All game jam projects</a></nav>
+<script>
+  document.querySelectorAll<HTMLElement>('.jam-video-player').forEach(player => {
+    const video = player.querySelector('video');
+    const button = player.querySelector<HTMLButtonElement>('.jam-video-start');
+    if (!video || !button) return;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try { await video.play(); } catch { button.hidden = true; video.focus(); }
+    });
+    video.addEventListener('play', () => { button.hidden = true; });
+  });
+</script>
+</Layout>
