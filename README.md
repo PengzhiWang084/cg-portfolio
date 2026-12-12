@@ -63,7 +63,13 @@ The CG section describes assigned algorithm implementations, with the course fra
 
 These improvements are not represented as existing results.
 
-## Hosting
+## Game AI preparation (2026-12-12)
+
+The local `/game-ai/` page presents Grid Navigation (38.4 s), Search Algorithms on a Grid (63.8 s), Path Network Navigation (38.6 s), and NavMesh & Portal Midpoints (32.8 s). `src/data/gameAI.ts` holds the clip descriptions; web videos and posters are under `public/videos/game-ai/` and `public/images/game-ai/`. Sources are `../视频/GameAI/寻路/GridMain.mp4`, `不同算法演示.mp4`, `PathNetwork的演示.mp4`, and `NavMesh的演示.mp4`. Full-duration 1080p/30 fps H.264/AAC web copies use CRF 24 and fast-start metadata. The originals are unchanged. Search-mode demonstrations are distinguished from personal algorithm implementations. NavMesh graph nodes use shared-edge (portal) midpoints; the page explains the resulting potential detours and angular routes.
+
+The team dodgeball demonstration is pending the user's finished media. Review notes and pending work are in `../tmp/portfolio-media-review/game-ai-review.md`. This is a partial local preparation, not a completed Game AI collection or a deployment.
+
+## Hosting status
 
 The site is prepared locally and has not been published. A GitHub Pages workflow is included but does not run on push; manually dispatch it only after configuring the intended repository's Pages source as GitHub Actions. It computes the repository base path automatically, including root user/organization Pages repositories. A public portfolio repository must contain only website code and permitted media, never assignment source.
 
