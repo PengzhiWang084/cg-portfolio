@@ -67,7 +67,9 @@ These improvements are not represented as existing results.
 
 The local `/game-ai/` page presents Grid Navigation (38.4 s), Search Algorithms on a Grid (63.8 s), Path Network Navigation (38.6 s), and NavMesh & Portal Midpoints (32.8 s). `src/data/gameAI.ts` holds the clip descriptions; web videos and posters are under `public/videos/game-ai/` and `public/images/game-ai/`. Sources are `../视频/GameAI/寻路/GridMain.mp4`, `不同算法演示.mp4`, `PathNetwork的演示.mp4`, and `NavMesh的演示.mp4`. Full-duration 1080p/30 fps H.264/AAC web copies use CRF 24 and fast-start metadata. The originals are unchanged. Search-mode demonstrations are distinguished from personal algorithm implementations. NavMesh graph nodes use shared-edge (portal) midpoints; the page explains the resulting potential detours and angular routes.
 
-The team dodgeball demonstration is pending the user's finished media. Review notes and pending work are in `../tmp/portfolio-media-review/game-ai-review.md`. This is a partial local preparation, not a completed Game AI collection or a deployment.
+Prediction and behavior studies now have separate detail pages at `/game-ai/ballistic-prediction/` and `/game-ai/dodgeball-ai/`, linked from the Game AI overview. Their descriptions and contribution text are in `src/data/gameAIStudies.ts`, rendered by `src/pages/game-ai/[slug].astro`. The clips come from `../视频/GameAI/状态机/弹道预测.mp4` (73.483333 s) and `躲避球.mp4` (63.883333 s). Full-duration web copies follow the same encoding settings as the navigation clips. The single recorded win against Glass Joe is distinguished from a general win-rate claim. Framework assets, simulation and base FSM are credited separately from personal algorithm and behavior contributions.
+
+Review notes are in `../tmp/portfolio-media-review/game-ai-review.md`. Current work is prepared locally; no deployment was performed for these additions.
 
 ## Hosting status
 

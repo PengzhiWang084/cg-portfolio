@@ -1,0 +1,38 @@
+export const gameAIStudies = [
+  {
+    slug: 'ballistic-prediction', title: 'Ballistic Prediction',
+    subtitle: 'Anticipate motion. Choose when to throw.',
+    summary: 'A moving-target prediction study combining gravity-aware throws with checks for motion changes and obstacles.',
+    poster: 'ballistic-prediction.jpg', video: 'ballistic-prediction.mp4', duration: '1:13',
+    alt: 'A green agent throwing balls toward a moving blue-and-yellow target in an arena with pillars.',
+    tags: ['Unity / C#', 'Motion prediction', 'Shot selection'],
+    question: 'Where will the target be?',
+    overview: 'A throw takes time to reach its destination. This study predicts a moving target’s future position and evaluates whether the current situation is suitable for a throw. The recording shows a stationary agent throwing toward a wandering target among pillars and barriers.',
+    caption: 'Moving-target exercise in the supplied course arena. Watch the green projectiles and the CollectBall / ThrowBall labels as the target changes position.',
+    contributions: [
+      { title: 'Predict future position', body: 'Implemented an iterative prediction routine using a constant-velocity target model and the game’s gravity. The routine checks the predicted result against an allowed error before accepting a throw.' },
+      { title: 'Choose the moment', body: 'Implemented shot selection that screens for changing target motion, likely navigation-boundary encounters and obstructed throws using the supplied Unity scene queries.' },
+      { title: 'Separate calculation from behavior', body: 'Kept trajectory prediction separate from scene-dependent throw selection so the same prediction routine can be called by the dodgeball agent behaviors.' },
+    ],
+    takeaway: 'The prediction assumes constant target velocity. Direction changes and obstacles make deciding when to wait just as important as estimating where to throw.',
+    evidence: 'The clip illustrates repeated throws and target motion. It does not display a prediction overlay or a measured hit-rate report.',
+  },
+  {
+    slug: 'dodgeball-ai', title: 'Dodgeball AI',
+    subtitle: 'Choose a state. Coordinate the team.',
+    summary: 'Finite-state agents combine ball collection, throwing, defense and prisoner behavior in a team dodgeball simulation.',
+    poster: 'dodgeball-ai.jpg', video: 'dodgeball-ai.mp4', duration: '1:04',
+    alt: 'Green and blue dodgeball agents on opposite sides of a court, with their active behavior states displayed above them.',
+    tags: ['Unity / C#', 'Finite state machines', 'Shared team state'],
+    question: 'What should each agent do next?',
+    overview: 'Each agent reacts to ball availability, opponents and prisoner status. A finite state machine organizes those choices, while shared ball reservations coordinate collection across teammates. The recording shows the Pengzhi Wang team facing the supplied Glass Joe opponent, with current state names visible above the agents.',
+    caption: 'A recorded match against Glass Joe. Labels include CollectBall, GoToThrowBall, DefensiveDemo, GoToPrison and LeavePrison. The clip ends with a win for the Pengzhi Wang team.',
+    contributions: [
+      { title: 'Organize behavior transitions', body: 'Integrated collection, throwing, rescue, defense and prisoner-related behaviors within the supplied FSM framework, using game conditions to select the next action.' },
+      { title: 'Coordinate ball collection', body: 'Implemented shared ball claims so teammates skip balls already reserved by another agent. Claims are released when an agent leaves collection or its target becomes unavailable.' },
+      { title: 'Connect prediction and decisions', body: 'Integrated the ballistic prediction and throw-selection routines into agent behavior, combining navigation, target assessment and action selection.' },
+    ],
+    takeaway: 'Shared resource claims give individual state machines a simple way to coordinate without assigning every action through a central controller.',
+    evidence: 'The recording demonstrates one match outcome. Ball reservation and rescue logic are supported by implementation review; the state labels alone do not establish every internal decision or a general win rate.',
+  },
+];

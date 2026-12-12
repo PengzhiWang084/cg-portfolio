@@ -1,0 +1,42 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { gameAIStudies } from '../../data/gameAIStudies';
+import { asset } from '../../data/projects';
+export function getStaticPaths() {
+  return gameAIStudies.map(study => ({ params: { slug: study.slug }, props: { study } }));
+}
+const { study } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const videoUrl = `${base}videos/game-ai/${study.video}`;
+const next = gameAIStudies[(gameAIStudies.findIndex(item => item.slug === study.slug) + 1) % gameAIStudies.length];
+---
+<Layout title={`${study.title} · Game AI`} description={study.summary} image={`game-ai/${study.poster}`} section="ai">
+  <div class="wrap detail-heading">
+    <a class="back-link" href={`${base}game-ai/#behavior-studies`}>All Game AI studies</a>
+    <p class="eyebrow">Georgia Tech CS7632 / Unity · C# / Coursework</p>
+    <h1>{study.title}</h1>
+    <p class="detail-subtitle">{study.subtitle}</p>
+    <ul class="tags">{study.tags.map(tag => <li>{tag}</li>)}</ul>
+  </div>
+  <figure class="wrap jam-detail-cover jam-video-figure">
+    <div class="jam-video-player"><video controls playsinline preload="none" poster={asset(`game-ai/${study.poster}`)} aria-label={`${study.title} demonstration`} aria-describedby="study-video-caption">
+      <source src={videoUrl} type="video/mp4" />
+      Your browser cannot play this video. <a href={videoUrl}>Open the video.</a>
+    </video></div>
+    <figcaption id="study-video-caption"><span>{study.duration} · {study.caption}</span><a class="text-link" href={videoUrl}>Open video</a></figcaption>
+  </figure>
+  <section class="wrap project-overview" aria-labelledby="study-question">
+    <div><p class="eyebrow">The problem</p><h2 id="study-question">{study.question}</h2></div>
+    <p>{study.overview}</p>
+  </section>
+  <section class="wrap contributions" aria-labelledby="study-contributions">
+    <div class="section-heading"><div><p class="eyebrow">Implementation</p><h2 id="study-contributions">My contribution.</h2></div><span class="small-note">Within the supplied course framework</span></div>
+    <div class="contribution-grid">{study.contributions.map(item => <article><h3>{item.title}</h3><p>{item.body}</p></article>)}</div>
+  </section>
+  <section class="wrap takeaway" aria-labelledby="study-takeaway"><p class="eyebrow" id="study-takeaway">Design takeaway</p><p>{study.takeaway}</p></section>
+  <aside class="wrap credit"><h2>Scope & attribution</h2><p>{study.evidence}</p><p>The game rules, arena, character assets, simulation, visualization and base FSM framework are supplied by Georgia Tech CS7632 Game AI. My work focuses on the prediction, selection and agent behavior implementations described above. Coursework source code and assignment files remain private.</p></aside>
+  <nav class="wrap next-project" aria-label="More Game AI studies"><div><p class="eyebrow">Explore another study</p><a href={`${base}game-ai/${next.slug}/`}>{next.title} <span aria-hidden="true">＋</span></a></div><a class="text-link" href={`${base}game-ai/`}>All Game AI studies</a></nav>
+</Layout>
+<style>
+  figcaption>span{max-width:850px;line-height:1.7}
+</style>
