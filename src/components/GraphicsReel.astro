@@ -1,0 +1,60 @@
+---
+import { graphicsReel } from '../data/graphicsReel';
+import { asset } from '../data/projects';
+interface Props { studySlug?: string }
+const { studySlug } = Astro.props;
+const chapter = graphicsReel.chapters.find(item => item.slug === studySlug);
+const videoUrl = `${import.meta.env.BASE_URL}videos/${graphicsReel.video}`;
+const id = studySlug ? `reel-${studySlug}` : 'graphics-reel';
+---
+<section id={id} class="graphics-reel" aria-labelledby={`${id}-title`}>
+  <div class="reel-heading">
+    <div><p class="eyebrow">Project recordings / {graphicsReel.duration}</p><h2 id={`${id}-title`}>{chapter ? `${chapter.title} in motion.` : 'See the algorithms in motion.'}</h2></div>
+    <p>{chapter ? chapter.description : 'Light, topology and fields — three graphics studies in one short reel.'}</p>
+  </div>
+  <figure class="jam-video-figure">
+    <div class="jam-video-player">
+      <video id={`${id}-video`} controls playsinline preload="metadata" poster={asset(chapter?.poster ?? graphicsReel.poster)} aria-label="Computer graphics demonstration reel" aria-describedby={`${id}-caption`}>
+        <source src={`${videoUrl}${chapter ? `#t=${chapter.start}` : ''}`} type="video/mp4" />
+        Your browser cannot play this video. <a href={videoUrl}>Open the graphics reel.</a>
+      </video>
+    </div>
+    <figcaption id={`${id}-caption`}><span>{chapter ? `Full reel · This study begins at ${chapter.time}.` : 'Java / Processing · Recorded project demonstrations.'}</span><a class="text-link" href={videoUrl}>Open video ↗</a></figcaption>
+  </figure>
+  <nav class="reel-chapters" aria-label="Video chapters">
+    {graphicsReel.chapters.map(item => <button type="button" data-reel-start={item.start} aria-controls={`${id}-video`}><span>{item.time}</span>{item.title}<span aria-hidden="true">↗</span></button>)}
+  </nav>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('.graphics-reel').forEach(reel => {
+    const video = reel.querySelector('video');
+    if (!video) return;
+    let selectedStart: number | null = null;
+    const playChapter = () => {
+      if (selectedStart === null) return;
+      video.currentTime = selectedStart;
+      selectedStart = null;
+      void video.play().catch(() => video.focus());
+    };
+    video.addEventListener('loadedmetadata', playChapter);
+    reel.querySelectorAll<HTMLButtonElement>('[data-reel-start]').forEach(button => {
+      button.addEventListener('click', () => {
+        selectedStart = Number(button.dataset.reelStart);
+        if (video.readyState >= 1) playChapter();
+        else video.load();
+      });
+    });
+  });
+</script>
+<style>
+  .graphics-reel{scroll-margin-top:28px;margin-bottom:64px;padding:28px;border:1px solid var(--line);background:#161d19}
+  .reel-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:24px}
+  .reel-heading h2{font-size:clamp(1.5rem,2.5vw,2.1rem);margin-top:8px}
+  .reel-heading>p{max-width:350px;color:var(--muted);font-size:.9rem}
+  figure{margin:0}figcaption{padding-top:14px;color:var(--muted);font-size:.825rem}
+  .reel-chapters{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .reel-chapters button{display:flex;align-items:center;gap:14px;border:1px solid var(--line);background:transparent;color:inherit;padding:12px 16px;text-align:left;font-size:.85rem}
+  .reel-chapters button span{color:var(--accent);font-size:.75rem}
+  .reel-chapters button:hover{border-color:var(--accent);background:#223a2c}
+  @media(max-width:760px){.graphics-reel{padding:16px;margin-bottom:40px}.reel-heading{display:block}.reel-heading>p{margin-top:14px;max-width:none}.reel-chapters{display:grid;grid-template-columns:1fr}.reel-chapters button{justify-content:space-between}}
+</style>

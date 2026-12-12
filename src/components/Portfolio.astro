@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Overview from './Overview.astro';
 import GameJamOverview from './GameJamOverview.astro';
+import AnimationOverview from './AnimationOverview.astro';
 
 interface Props { focus: 'games' | 'graphics' }
 const { focus } = Astro.props;
@@ -10,11 +11,11 @@ const gamesFirst = focus === 'games';
 <Layout
   title={gamesFirst ? 'Game Design · Selected work' : 'Technical Art · Graphics studies'}
   description={gamesFirst
-    ? 'Pengzhi Wang’s game mechanics and level design portfolio, featuring two playable game jam projects followed by three computer graphics studies.'
-    : 'Pengzhi Wang’s graphics portfolio, featuring ray tracing, implicit surfaces and mesh processing, followed by game mechanics and level design projects.'}
+    ? 'Pengzhi Wang’s game portfolio, featuring two playable game jam projects, Unity character animation and three computer graphics studies.'
+    : 'Pengzhi Wang’s graphics portfolio, featuring ray tracing, implicit surfaces, mesh processing, Unity character animation and playable game projects.'}
   image={gamesFirst ? 'game-jams/loop-of-seasons.png' : 'ray-mirrors.png'}
   section={focus}
   home
 >
-  {gamesFirst ? <><GameJamOverview /><Overview compact /></> : <><Overview /><GameJamOverview compact /></>}
+  {gamesFirst ? <><GameJamOverview /><AnimationOverview /><Overview compact /></> : <><Overview /><AnimationOverview /><GameJamOverview compact /></>}
 </Layout>

@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { animationClips } from '../data/characterAnimation';
+import { asset } from '../data/projects';
+const base = import.meta.env.BASE_URL;
+---
+<Layout title="Character Animation · Root Motion & IK" description="Unity character animation studies: root motion locomotion, walk/run blending, target-driven IK reaching and a 2D directional Blend Tree." image="character-animation/ik-reaching.jpg" section="animation">
+  <div class="wrap detail-heading">
+    <a class="back-link" href={`${base}design/`}>Back to selected work</a>
+    <p class="eyebrow">Video Game Design / Unity / Coursework</p>
+    <h1>Blend the motion.<br /><em>Reach the target.</em></h1>
+    <p class="detail-subtitle">Root motion locomotion and target-driven reaching, demonstrated in a Unity test scene and the animation Inspector.</p>
+    <ul class="tags"><li>Root motion</li><li>Walk / run blending</li><li>Inverse kinematics</li><li>2D Blend Tree</li></ul>
+    <nav class="clip-links" aria-label="Animation demonstrations">{animationClips.map(clip => <a class="text-link" href={`#${clip.id}`}>{clip.title} <span aria-hidden="true">↓</span></a>)}</nav>
+  </div>
+  {animationClips.map(clip => <section id={clip.id} class="wrap results" aria-labelledby={`${clip.id}-title`}>
+    <div class="section-heading"><div><p class="eyebrow">{clip.id === 'blend-tree' ? 'Configuration preview' : 'Runtime demonstration'} / {clip.duration}</p><h2 id={`${clip.id}-title`}>{clip.title}</h2></div></div>
+    <p class="animation-description">{clip.description}</p>
+    <figure class="animation-video jam-video-figure">
+      <div class="jam-video-player"><video controls playsinline preload="none" poster={asset(`character-animation/${clip.poster}`)} aria-label={`${clip.title} demonstration`} aria-describedby={`${clip.id}-caption`}>
+        <source src={`${base}videos/character-animation/${clip.video}`} type="video/mp4" />
+        Your browser cannot play this video. <a href={`${base}videos/character-animation/${clip.video}`}>Open video</a>.
+      </video></div>
+      <figcaption id={`${clip.id}-caption`}>Unity recording · Select play to watch. <a class="text-link" href={`${base}videos/character-animation/${clip.video}`}>Open video</a></figcaption>
+    </figure>
+    <ul class="tags" aria-label="Features shown">{clip.moments.map(moment => <li>{moment}</li>)}</ul>
+  </section>)}
+  <aside class="wrap credit"><h2>Scope & attribution</h2><p>Coursework studies from Georgia Tech CS6457 Video Game Design. My focus is character control and animation integration: root motion, locomotion blending and target-driven IK. The course supplies character models, animation clips, the base controller and test-scene assets.</p><p>The movement setups use root motion. IK adjusts the reaching pose toward the ball. The three recordings pair scene-level behavior with an editor configuration preview. Coursework source code and project files remain private.</p></aside>
+</Layout>
+<style>
+  .clip-links{display:flex;flex-wrap:wrap;gap:16px 32px;margin-top:28px}
+  .animation-description{max-width:850px;color:var(--muted);margin-bottom:24px}
+  .animation-video{margin:0}.animation-video figcaption{padding-top:14px;color:var(--muted);font-size:.875rem}
+  .animation-video video{aspect-ratio:auto;max-height:75vh}
+  .results{scroll-margin-top:24px}
+</style>

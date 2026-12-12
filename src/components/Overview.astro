@@ -1,5 +1,6 @@
 ---
 import { studies, asset, projectUrl } from '../data/projects';
+import GraphicsReel from './GraphicsReel.astro';
 interface Props { compact?: boolean }
 const { compact = false } = Astro.props;
 ---
@@ -22,6 +23,7 @@ const { compact = false } = Astro.props;
 </section>}
 <section id="work" class:list={['work wrap', { 'secondary-work': compact }]} aria-labelledby="work-title">
   <div class="section-heading"><div><p class="eyebrow">{compact ? 'Also explore / Graphics' : 'Selected work'}</p><h2 id="work-title">{compact ? 'Graphics studies.' : 'Three ways to build a world.'}</h2></div><p>Core algorithms, implemented within<br class="desktop-break" /> a shared course framework.</p></div>
+  <GraphicsReel />
   {studies.map((study, index) => (
     <article class:list={['project-row', { 'project-featured': index === 0 }]}>
       <a class="project-image" href={projectUrl(study.slug)} aria-label={`View ${study.shortTitle}`}>
@@ -40,5 +42,5 @@ const { compact = false } = Astro.props;
 </section>
 {!compact && <section id="approach" class="approach wrap" aria-labelledby="approach-title">
   <div><p class="eyebrow">About the work</p><h2 id="approach-title">Understand the system.<br /><em>Make the result readable.</em></h2></div>
-  <div class="approach-copy"><p>These projects explore the foundations behind rendered images and digital geometry: how a ray finds a surface, how a field becomes a shape, and how connectivity guides a mesh.</p><p>My contributions focus on the assigned algorithms in Java. The course supplied the Processing-based application frameworks, scene assets and viewer infrastructure. Each project explains that boundary alongside the results.</p><p class="policy-note">Presented through original screenshots in accordance with the course portfolio policy. Assignment source code is kept private.</p></div>
+  <div class="approach-copy"><p>These projects explore the foundations behind rendered images and digital geometry: how a ray finds a surface, how a field becomes a shape, and how connectivity guides a mesh.</p><p>My contributions focus on the assigned algorithms in Java. The course supplied the Processing-based application frameworks, scene assets and viewer infrastructure. Each project explains that boundary alongside the results.</p><p class="policy-note">Presented through original screenshots and recorded demonstrations. Assignment source code is kept private.</p></div>
 </section>}

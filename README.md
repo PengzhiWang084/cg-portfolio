@@ -71,8 +71,22 @@ Prediction and behavior studies now have separate detail pages at `/game-ai/ball
 
 Review notes are in `../tmp/portfolio-media-review/game-ai-review.md`. Current work is prepared locally; no deployment was performed for these additions.
 
+## Character animation (2026-12-12)
+
+`/character-animation/` presents three CS6457 Video Game Design recordings in order: Root Motion Locomotion (27.43 s), IK Reaching (19.25 s), and Inside the Blend Tree (22.52 s). Both portfolio entrances include a study card and the shared navigation includes Animation. Clip text lives in `src/data/characterAnimation.ts`.
+
+Sources remain unchanged under `../视频/VGD/`. Web copies are H.264/AAC, 30 fps, CRF 23 with fast-start metadata and full duration retained. Spatial crops focus locomotion on the Game view (1920×884), IK on the Scene view (1548×810), and Blend Tree on the Inspector and animation preview (1920×920). Posters come from the resulting web copies. No assignment code or Unity project files are included.
+
+Review notes and visual contact sheets are under `../tmp/portfolio-media-review/vgd/`. Movement-speed and joystick variation are described from the user's recording context; the footage has no input/weight overlay. Models, animation clips, the base controller and scene assets are credited to the supplied course materials. This addition is prepared locally and has not been deployed.
+
+## CG demonstration reel (2026-12-12)
+
+The graphics overview on both entrances and all three CG detail pages now include the edited 72.63-second reel from `../视频/CG/CG视频.mp4`. Chapter buttons jump to Ray Tracing (0:00), Mesh Processing (0:16.033) and Implicit Surfaces (0:46.2); detail pages begin at their corresponding chapter. Existing still-image galleries remain available. Shared media data and player markup are in `src/data/graphicsReel.ts` and `src/components/GraphicsReel.astro`.
+
+The original is unchanged. `public/videos/graphics/graphics-reel.mp4` is a full-duration 1080p/30 fps H.264/AAC copy (CRF 23, fast start), reduced from 55,765,158 to 7,916,173 bytes. Posters are extracted from the web copy. The implicit-surface section briefly includes the recording notification already present in the edit. Footage is presented as a demonstration, with no real-time performance or benchmark claim. Review notes: `../tmp/portfolio-media-review/cg/review.md`. This addition is prepared locally; it has not been deployed.
+
 ## Hosting status
 
-The site is prepared locally and has not been published. A GitHub Pages workflow is included but does not run on push; manually dispatch it only after configuring the intended repository's Pages source as GitHub Actions. It computes the repository base path automatically, including root user/organization Pages repositories. A public portfolio repository must contain only website code and permitted media, never assignment source.
+The portfolio is hosted on GitHub Pages at https://pengzhiwang084.github.io/cg-portfolio/. `/` and `/design/` are the game-first entrances; `/ta/` is graphics-first. The deployment workflow does not run on push: dispatch `deploy.yml` after pushing the intended revision. It computes the repository base path automatically, including root user/organization Pages repositories. The repository contains website code and presentation media; coursework source and project files remain private.
 
 The design uses system fonts; no remote font, tracking or analytics requests are required.

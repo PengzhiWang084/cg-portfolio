@@ -4,6 +4,7 @@ import Capture from '../../components/Capture.astro';
 import { studies, projectUrl } from '../../data/projects';
 import { gameJams } from '../../data/gameJams';
 import GameJamDetail from '../../components/GameJamDetail.astro';
+import GraphicsReel from '../../components/GraphicsReel.astro';
 export function getStaticPaths() { return [
   ...studies.map(study => ({ params: { slug: study.slug }, props: { study, game: null } })),
   ...gameJams.map(game => ({ params: { slug: game.slug }, props: { study: null, game } })),
@@ -19,6 +20,7 @@ const next = studies[(studies.findIndex(s => s.slug === study?.slug) + 1) % stud
     <ul class="tags"><li>Java</li><li>Processing</li>{study.tags.map(tag => <li>{tag}</li>)}</ul>
   </div>
   <div class="wrap detail-hero"><Capture capture={study.captures[0]} eager /></div>
+  <div class="wrap detail-reel"><GraphicsReel studySlug={study.slug} /></div>
   <section class="wrap project-overview" aria-labelledby="overview-title">
     <div><p class="eyebrow">The challenge</p><h2 id="overview-title">{study.shortTitle === 'Ray Tracing' ? 'Follow the light.' : study.shortTitle === 'Implicit Surfaces' ? 'Think in fields.' : 'Start with connectivity.'}</h2></div>
     <p>{study.problem}</p>
@@ -32,6 +34,7 @@ const next = studies[(studies.findIndex(s => s.slug === study?.slug) + 1) % stud
     <div class="capture-grid">{study.captures.slice(1).map(capture => <Capture capture={capture} />)}</div>
   </section>
   <section class="wrap takeaway" aria-labelledby="takeaway-title"><p class="eyebrow" id="takeaway-title">What connects it all</p><p>{study.takeaway}</p></section>
-  <aside class="wrap credit"><h2>Scope & attribution</h2><p>{study.credit}</p><p>Images are original project captures, including their debug overlays. Coursework source code and assignment documents are not distributed.</p></aside>
+  <aside class="wrap credit"><h2>Scope & attribution</h2><p>{study.credit}</p><p>Images and video are original project captures. Screenshot debug overlays are retained; the video presents recorded demonstrations rather than a real-time rendering benchmark. Coursework source code and assignment documents are not distributed.</p></aside>
   <nav class="wrap next-project" aria-label="More projects"><div><p class="eyebrow">Explore another study</p><a href={projectUrl(next.slug)}>{next.shortTitle} <span aria-hidden="true">＋</span></a></div><a class="text-link" href={`${import.meta.env.BASE_URL}ta/#work`}>All graphics studies</a></nav>
 </Layout>}
+<style>.detail-reel{margin-top:48px}</style>

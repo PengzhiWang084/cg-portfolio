@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { asset } from '../data/projects';
-interface Props { title: string; description: string; image?: string; home?: boolean; section?: 'graphics' | 'games' | 'ai' }
+interface Props { title: string; description: string; image?: string; home?: boolean; section?: 'graphics' | 'games' | 'ai' | 'animation' }
 const { title, description, image = 'ray-mirrors.png', home = false, section = 'graphics' } = Astro.props;
 const base = import.meta.env.BASE_URL;
 ---
@@ -28,13 +28,14 @@ const base = import.meta.env.BASE_URL;
         <a href={`${base}design/`} aria-current={section === 'games' && home ? 'page' : undefined}>Game Design</a>
         <a href={`${base}ta/`} aria-current={section === 'graphics' && home ? 'page' : undefined}>Graphics</a>
         <a href={`${base}game-ai/`} aria-current={section === 'ai' ? 'page' : undefined}>Game AI</a>
+        <a href={`${base}character-animation/`} aria-current={section === 'animation' ? 'page' : undefined}>Animation</a>
       </nav>
-      <span class="header-note">{section === 'ai' ? 'Navigation, prediction & behavior' : section === 'games' ? 'Game & level design' : 'Rendering & geometry'}</span>
+      <span class="header-note">{section === 'animation' ? 'Root motion & IK' : section === 'ai' ? 'Navigation, prediction & behavior' : section === 'games' ? 'Game & level design' : 'Rendering & geometry'}</span>
     </header>
     <main id="main"><slot /></main>
     <footer class="site-footer wrap">
       <div><a class="footer-title" href={base}>Pengzhi Wang</a><p>Graphics, game mechanics & level design.</p></div>
-      <p class="footer-policy">{home ? 'Game jams & graphics studies · Contributions credited' : section === 'ai' ? 'Coursework portfolio · Video demonstrations' : section === 'games' ? 'Team projects · Personal contributions credited' : 'Coursework portfolio · Screenshots only'}<br />{home ? 'Coursework source code remains private.' : section === 'games' ? 'Play the public releases on itch.io.' : 'Assignment source code remains private.'}</p>
+      <p class="footer-policy">{home ? 'Games, animation & graphics · Contributions credited' : section === 'ai' || section === 'animation' ? 'Coursework portfolio · Video demonstrations' : section === 'games' ? 'Team projects · Personal contributions credited' : 'Coursework portfolio · Images & video demonstrations'}<br />{home ? 'Coursework source code remains private.' : section === 'games' ? 'Play the public releases on itch.io.' : 'Assignment source code remains private.'}</p>
     </footer>
     <dialog id="image-viewer" aria-label="Full-size project screenshot" aria-describedby="viewer-caption">
       <div class="viewer-top"><span>Project image</span><button type="button" class="viewer-close" aria-label="Close full-size image">Close <span aria-hidden="true">×</span></button></div>
@@ -63,3 +64,10 @@ const base = import.meta.env.BASE_URL;
     </script>
   </body>
 </html>
+<style>
+  @media(max-width:760px){
+    .site-header{height:auto;min-height:90px;flex-wrap:wrap;padding-block:18px;gap:14px}
+    .site-header nav{width:100%;flex-wrap:wrap;gap:10px 24px;font-size:.825rem}
+    .site-header nav a{padding:6px 0}
+  }
+</style>
