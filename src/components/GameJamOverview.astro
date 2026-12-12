@@ -5,13 +5,13 @@ interface Props { compact?: boolean }
 const { compact = false } = Astro.props;
 ---
 {!compact && <section class="wrap jam-intro">
-  <p class="eyebrow">Pengzhi Wang / Game design & development</p>
+  <p class="eyebrow">Pengzhi Wang / Game & level design</p>
   <h1>Small teams.<br /><em>Playable ideas.</em></h1>
-  <p class="detail-subtitle">Game jam projects, from mechanics and level layouts to collaborative delivery.</p>
-  <a class="button primary" href="#game-jams">Explore the games <span aria-hidden="true">↓</span></a>
+  <p class="detail-subtitle">I design gameplay mechanics and levels, with additional programming contributions. Explore two playable team projects, followed by my graphics studies.</p>
+  <a class="button primary" href="#game-jams">Explore the games <span aria-hidden="true">＋</span></a>
 </section>}
-<section id="game-jams" class="work wrap jam-work" aria-labelledby="games-title">
-  <div class="section-heading"><div><p class="eyebrow">Selected team projects</p><h2 id="games-title">Game jams.</h2></div><p>My role, the game and a way to play.<br />Browser versions available on itch.io.</p></div>
+<section id="game-jams" class:list={['work wrap jam-work', { 'secondary-work': compact }]} aria-labelledby="games-title">
+  <div class="section-heading"><div><p class="eyebrow">{compact ? 'Also explore / Game design' : 'Selected team projects'}</p><h2 id="games-title">Game jams.</h2></div><p>My role, the game and a way to play.<br />Browser versions available on itch.io.</p></div>
   {gameJams.map(game => <article class="project-row">
     <a class="project-image jam-cover" href={projectUrl(game.slug)} aria-label={`View ${game.title}`}>
       <img src={asset(game.cover)} alt={game.coverAlt} loading="lazy" />
@@ -26,3 +26,7 @@ const { compact = false } = Astro.props;
     </div>
   </article>)}
 </section>
+{!compact && <section class="approach wrap" aria-labelledby="game-approach-title">
+  <div><p class="eyebrow">About the work</p><h2 id="game-approach-title">Designing the rules.<br /><em>Building the route.</em></h2></div>
+  <div class="approach-copy"><p>I work on gameplay mechanics and level design, with additional programming contributions. These two projects were made in small teams for GMTK Game Jam.</p><p>Each project separates my contribution from the shared game, credits the team and links to the public release for browser play.</p></div>
+</section>}

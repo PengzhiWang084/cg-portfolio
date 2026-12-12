@@ -1,6 +1,6 @@
 # Graphics & Game Jam portfolio
 
-An English, local-first Astro portfolio covering graphics coursework and two Game Jam projects. The homepage includes both collections; `/ta/` contains the CG collection and `/design/` contains Game Jam projects. Shared detail routes live under `/projects/`.
+An English, local-first Astro portfolio covering graphics coursework and two Game Jam projects. `/` and `/design/` share the game-first version: two Game Jam projects, then three CG studies. `/ta/` is the graphics-first version: three CG studies, then two Game Jam projects. Both versions share project data and detail routes under `/projects/`.
 
 ## Run locally
 
@@ -20,6 +20,7 @@ npm run preview
 ## Content and integration
 
 - `src/data/projects.ts`: shared project descriptions, contributions, image captions and attribution.
+- `src/components/Portfolio.astro`: shared entry layout with explicit game-first or graphics-first collection order and matching introduction, metadata and navigation state.
 - `src/components/Overview.astro`: CG overview, reusable in a larger TA portfolio.
 - `src/pages/projects/[slug].astro`: shared detail template.
 - `src/styles/global.css`: responsive styling.

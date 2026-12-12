@@ -25,15 +25,15 @@ const base = import.meta.env.BASE_URL;
     <header class="site-header wrap">
       <a href={base} class="brand" aria-label="Pengzhi Wang portfolio home"><span class="brand-mark" aria-hidden="true">pw<span>+</span></span><span>PENGZHI<br />WANG</span></a>
       <nav aria-label="Main navigation">
+        <a href={`${base}design/`} aria-current={section === 'games' && home ? 'page' : undefined}>Game Design</a>
         <a href={`${base}ta/`} aria-current={section === 'graphics' && home ? 'page' : undefined}>Graphics</a>
-        <a href={`${base}design/`} aria-current={section === 'games' && Astro.url.pathname.replace(/\/$/, '').endsWith('/design') ? 'page' : undefined}>Game jams</a>
       </nav>
       <span class="header-note">{section === 'games' ? 'Game & level design' : 'Rendering & geometry'}</span>
     </header>
     <main id="main"><slot /></main>
     <footer class="site-footer wrap">
       <div><a class="footer-title" href={base}>Pengzhi Wang</a><p>Graphics, game mechanics & level design.</p></div>
-      <p class="footer-policy">{section === 'games' ? 'Team projects · Personal contributions credited' : 'Coursework portfolio · Screenshots only'}<br />{section === 'games' ? 'Play the public releases on itch.io.' : 'Assignment source code remains private.'}</p>
+      <p class="footer-policy">{home ? 'Game jams & graphics studies · Contributions credited' : section === 'games' ? 'Team projects · Personal contributions credited' : 'Coursework portfolio · Screenshots only'}<br />{home ? 'Coursework source code remains private.' : section === 'games' ? 'Play the public releases on itch.io.' : 'Assignment source code remains private.'}</p>
     </footer>
     <dialog id="image-viewer" aria-label="Full-size project screenshot" aria-describedby="viewer-caption">
       <div class="viewer-top"><span>Project image</span><button type="button" class="viewer-close" aria-label="Close full-size image">Close <span aria-hidden="true">×</span></button></div>
